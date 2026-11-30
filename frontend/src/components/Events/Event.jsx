@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import api from '../../api/axios';
 import './Event.css';
 import { eventsData } from './eventsData';
+import { updateSEO } from "../../utils/seo/seo";
+
 
 // ─── Inline SVG Icons ─────────────────────────────────────────────────────────
 const CalendarIcon = () => (
@@ -20,7 +22,6 @@ const ArrowIcon = () => (
     <polyline points="12 5 19 12 12 19" />
   </svg>
 );
-
 // ─── Component ────────────────────────────────────────────────────────────────
 const Event = () => {
   const navigate = useNavigate();
@@ -55,6 +56,15 @@ const Event = () => {
   useEffect(() => {
     fetchEvents();
   }, [fetchEvents]);
+
+  useEffect(() => {
+    updateSEO({
+      title: "Speed Trust | NGO Supporting Education",
+      description:
+        "Speed Trust supports education, community welfare and social development initiatives.",
+      path: "/",
+    });
+  }, []);
 
   const handleLoadDemo = () => {
     setEvents(eventsData);

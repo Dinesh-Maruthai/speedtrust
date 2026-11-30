@@ -3,12 +3,14 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import api, { API_BASE_URL } from '../api/axios';
 import './DonationSuccess.css';
+import { updateSEO } from "../utils/seo/seo";
 
 const DonationSuccess = () => {
   const location = useLocation();
   const [donationDetails, setDonationDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
 
   useEffect(() => {
     // Get donation details from URL params or localStorage

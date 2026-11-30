@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Hero.css';
 import childrensImage from '../assets/childrens.jpg';
+import { updateSEO } from "../utils/seo/seo";
 
 const Hero = () => {
   const ringsRef = useRef(null);
@@ -23,6 +24,15 @@ const Hero = () => {
     e.preventDefault();
     navigate('/donate');
   };
+
+  useEffect(() => {
+    updateSEO({
+      title: "Speed Trust | NGO Supporting Education",
+      description:
+        "Speed Trust supports education, community welfare and social development initiatives.",
+      path: "/",
+    });
+  }, []);
 
 
   return (
@@ -71,7 +81,7 @@ const Hero = () => {
 
         {/* CTA buttons */}
         <div className="hero-btns">
-          <a href="/donate" className="btn btn-primary" onclick={handleDonateClick}>
+          <a href="/donate" className="btn btn-primary" onClick={handleDonateClick}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
               <path d="M12 8v8M8 12h8" />

@@ -1,10 +1,20 @@
 // components/TermsOfService.jsx
 import React, { useEffect } from 'react';
 import './PrivacyPolicy.css'; // Reuse same styles
+import { updateSEO } from "../utils/seo/seo";
 
 const TermsOfService = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    updateSEO({
+      title: "Speed Trust | NGO Supporting Education",
+      description:
+        "Speed Trust supports education, community welfare and social development initiatives.",
+      path: "/",
+    });
   }, []);
 
   return (

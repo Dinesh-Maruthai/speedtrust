@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './AboutUs.css';
+import { updateSEO } from "../utils/seo/seo";
 
 
 const AboutUs = () => {
@@ -104,6 +105,15 @@ const AboutUs = () => {
   const updateAboutData = (newData) => {
     setAboutData(prev => ({ ...prev, ...newData }));
   };
+
+  useEffect(() => {
+    updateSEO({
+      title: "Speed Trust | NGO Supporting Education",
+      description:
+        "Speed Trust supports education, community welfare and social development initiatives.",
+      path: "/",
+    });
+  }, []);
 
   // Function to update pillars
   const updatePillar = (index, newPillar) => {

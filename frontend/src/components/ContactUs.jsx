@@ -1,6 +1,8 @@
 // components/ContactUs.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import './ContactUs.css';
+import { updateSEO } from "../utils/seo/seo";
+
 
 const ContactUs = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -14,6 +16,15 @@ const ContactUs = () => {
   const [formStatus, setFormStatus] = useState({ type: '', message: '', show: false });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const sectionRef = useRef(null);
+
+  useEffect(() => {
+    updateSEO({
+      title: "Speed Trust | NGO Supporting Education",
+      description:
+        "Speed Trust supports education, community welfare and social development initiatives.",
+      path: "/",
+    });
+  }, []);
 
   // Contact data stored in state for easy modification
   const [contactData, setContactData] = useState({

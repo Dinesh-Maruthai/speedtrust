@@ -2,11 +2,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './AboutDetails.css';
+import { updateSEO } from "../../utils/seo/seo";
 
 const AboutDetails = () => {
   const navigate = useNavigate();
   const [visibleSections, setVisibleSections] = useState({});
   const sectionRefs = useRef({});
+
+  useEffect(() => {
+    updateSEO({
+      title: "Speed Trust | NGO Supporting Education",
+      description:
+        "Speed Trust supports education, community welfare and social development initiatives.",
+      path: "/",
+    });
+  }, []);
 
   const [aboutDetailsData] = useState({
     // Hero Section

@@ -1,9 +1,19 @@
 // FoodExpenseDetails.jsx
 import React, { useEffect, useState, useCallback } from 'react';
 import './FoodExpenseDetails.css';
+import { updateSEO } from "../utils/seo/seo";
 
 const FoodExpenseDetails = () => {
   const [activeTier, setActiveTier] = useState(null);
+
+  useEffect(() => {
+    updateSEO({
+      title: "Speed Trust | NGO Supporting Education",
+      description:
+        "Speed Trust supports education, community welfare and social development initiatives.",
+      path: "/",
+    });
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
