@@ -71,6 +71,7 @@ CORS_ALLOWED_ORIGINS = [
     "https://karunaiillam.netlify.app",
     "https://karunai.onrender.com",
     "https://karunaiillam.speedtrust.org"
+    "https://speedtrust.org"
 ]
 
 # Allow all origins in development (optional - for testing)
