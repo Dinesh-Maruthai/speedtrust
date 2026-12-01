@@ -257,6 +257,7 @@ CSRF_TRUSTED_ORIGINS = [
     "https://karunaiillam.netlify.app",
     "https://speedtrust-test.netlify.app",
     "https://speedtrust.onrender.com",
+    "https://speedtrust.org"
 ]
 
 # CSRF_COOKIE_SAMESITE = 'Lax'
