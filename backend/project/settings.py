@@ -70,7 +70,7 @@ CORS_ALLOWED_ORIGINS = [
     "https://speedtrust-test.netlify.app",
     "https://karunaiillam.netlify.app",
     "https://karunai.onrender.com",
-    "https://karunaiillam.speedtrust.org"
+    "https://karunaiillam.speedtrust.org",
     "https://speedtrust.org"
 ]
 
